@@ -1,4 +1,3 @@
-
 const $=id=>document.getElementById(id),cv=$('cv'),cx=cv.getContext('2d'),vid=$('vid');
 let stream=null,src=null,pts=[],drag=-1,pages=[],torchOn=false,timer=0;
 const say=t=>$('msg').textContent=t;
@@ -240,21 +239,31 @@ $('torch').onclick=async()=>{
  }
 };
 
+// رسم إطار المستند - تم تعديل هذه الدالة فقط
 function draw(){
  cv.width=src.width;
  cv.height=src.height;
  cx.drawImage(src,0,0);
+
  const r=src.width/(cv.clientWidth||400);
- cx.strokeStyle=cx.fillStyle='#2ed3b0';
- cx.lineWidth=3*r;
+
+ cx.strokeStyle='#2ed3b0';
+ cx.lineWidth=4*r;
+ cx.lineCap='round';
+ cx.lineJoin='round';
+
  cx.beginPath();
- pts.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));
- cx.closePath();
+ cx.moveTo(pts[0][0],pts[0][1]);
+ cx.lineTo(pts[1][0],pts[1][1]);
+ cx.lineTo(pts[2][0],pts[2][1]);
+ cx.lineTo(pts[3][0],pts[3][1]);
+ cx.lineTo(pts[0][0],pts[0][1]);
  cx.stroke();
 
+ cx.fillStyle='#2ed3b0';
  pts.forEach(p=>{
   cx.beginPath();
-  cx.arc(p[0],p[1],11*r,0,7);
+  cx.arc(p[0],p[1],11*r,0,Math.PI*2);
   cx.fill();
  });
 }
