@@ -31,10 +31,23 @@ jobs:
           cp index.html app.js style.css manifest.webmanifest www/
           cp -r lib www/
           if [ -d icons ]; then cp -r icons www/; fi
+
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
+
           npx cap init "ماسحي السريع" com.scanner.fast --web-dir www
           npx cap add android
+
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permission = '<uses-permission android:name="android.permission.CAMERA" />'
+          if permission not in s:
+              s = s.replace("</manifest>", f"    {permission}\n</manifest>")
+          p.write_text(s)
+          PY
+
           npx cap sync android
 
       - name: Build APK
