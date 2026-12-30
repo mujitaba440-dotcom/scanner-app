@@ -3,6 +3,38 @@ const $=id=>document.getElementById(id),cv=$('cv'),cx=cv.getContext('2d'),vid=$(
 let stream=null,src=null,pts=[],drag=-1,pages=[],torchOn=false,timer=0;
 const say=t=>$('msg').textContent=t;
 
+// سهم الرجوع
+const backBtn=document.createElement('button');
+backBtn.id='backCapture';
+backBtn.textContent='←';
+backBtn.title='الرجوع إلى واجهة التقاط الصور';
+
+Object.assign(backBtn.style,{
+ position:'fixed',
+ top:'calc(env(safe-area-inset-top, 0px) + 14px)',
+ left:'14px',
+ width:'46px',
+ height:'46px',
+ borderRadius:'50%',
+ border:'none',
+ background:'#202020',
+ color:'#fff',
+ fontSize:'30px',
+ lineHeight:'1',
+ zIndex:'99999',
+ display:'none',
+ alignItems:'center',
+ justifyContent:'center',
+ boxShadow:'0 2px 8px #0005',
+ cursor:'pointer'
+});
+
+backBtn.onclick=()=>{
+ reset();
+};
+
+document.body.appendChild(backBtn);
+
 // إخفاء زر تشغيل الكاميرا؛ التشغيل سيكون تلقائياً
 $('live').hidden=true;
 
@@ -24,6 +56,7 @@ function reset(){
  $('edit').hidden=$('res').hidden=true;
  $('start').hidden=false;
  $('hint').hidden=false;
+ backBtn.style.display='none';
  say('');
  $('hint').textContent='وجّه على رمز، أو صوّر ورقة';
  document.body.classList.remove('cam');
@@ -55,6 +88,8 @@ function result(t){
  stop();
  document.body.classList.remove('cam');
  $('res').hidden=false;
+ backBtn.style.display='flex';
+
  let pw='',shown=t;
 
  if(/^WIFI:/i.test(t)){
@@ -82,6 +117,7 @@ function result(t){
 function handle(c){
  stop();
  $('res').hidden=true;
+ backBtn.style.display='flex';
  document.body.classList.remove('cam');
 
  if(window.ZXing)
@@ -154,7 +190,6 @@ async function startLive(){
  }
 }
 
-// يبقى الزر مخفياً، لكنه متاح داخلياً عند الحاجة
 $('live').onclick=startLive;
 
 let det=null;
