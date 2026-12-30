@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -28,7 +29,8 @@ jobs:
         run: |
           mkdir www
           cp index.html app.js style.css manifest.webmanifest www/
-          cp -r lib icons www/
+          cp -r lib www/
+          if [ -d icons ]; then cp -r icons www/; fi
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "ماسحي السريع" com.scanner.fast --web-dir www
@@ -46,4 +48,3 @@ jobs:
         with:
           name: scanner-app-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
