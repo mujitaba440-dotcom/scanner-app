@@ -132,7 +132,7 @@ function handle(c){
  cv.hidden=false;
  $('start').hidden=true;
  $('edit').hidden=false;
- say('اسحب الدوائر الأربعة على زوايا الورقة');
+ say('تم فتح المستند');
  draw();
 }
 
@@ -239,57 +239,19 @@ $('torch').onclick=async()=>{
  }
 };
 
-// رسم إطار المستند - تم تعديل هذه الدالة فقط
+// عرض صورة المستند بدون إطار أو زوايا أو دوائر
 function draw(){
  cv.width=src.width;
  cv.height=src.height;
+ cx.clearRect(0,0,cv.width,cv.height);
  cx.drawImage(src,0,0);
-
- const r=src.width/(cv.clientWidth||400);
-
- cx.strokeStyle='#2ed3b0';
- cx.lineWidth=4*r;
- cx.lineCap='round';
- cx.lineJoin='round';
-
- cx.beginPath();
- cx.moveTo(pts[0][0],pts[0][1]);
- cx.lineTo(pts[1][0],pts[1][1]);
- cx.lineTo(pts[2][0],pts[2][1]);
- cx.lineTo(pts[3][0],pts[3][1]);
- cx.lineTo(pts[0][0],pts[0][1]);
- cx.stroke();
-
- cx.fillStyle='#2ed3b0';
- pts.forEach(p=>{
-  cx.beginPath();
-  cx.arc(p[0],p[1],11*r,0,Math.PI*2);
-  cx.fill();
- });
 }
 
-const at=e=>{
- const b=cv.getBoundingClientRect();
- return[
-  Math.max(0,Math.min(cv.width,(e.clientX-b.left)*cv.width/b.width)),
-  Math.max(0,Math.min(cv.height,(e.clientY-b.top)*cv.height/b.height))
- ];
-};
-
-cv.onpointerdown=e=>{
- const p=at(e),d=pts.map(q=>Math.hypot(q[0]-p[0],q[1]-p[1]));
- drag=d.indexOf(Math.min(...d));
- cv.setPointerCapture(e.pointerId);
-};
-
-cv.onpointermove=e=>{
- if(drag>=0){
-  pts[drag]=at(e);
-  draw();
- }
-};
-
-cv.onpointerup=cv.onpointercancel=()=>drag=-1;
+// تعطيل سحب زوايا المستند
+cv.onpointerdown=null;
+cv.onpointermove=null;
+cv.onpointerup=null;
+cv.onpointercancel=null;
 
 $('rot').onclick=()=>{
  const c=document.createElement('canvas'),h=src.height;
