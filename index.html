@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ماسحي السريع</title><meta name="theme-color" content="#0e1a1c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<main>
+<h1>ماسحي السريع</h1>
+<div class="view" id="view"><div id="hint">وجّه الكاميرا على الرمز</div><video id="vid" playsinline muted hidden></video><div class="frame" id="frame" hidden></div><canvas id="cv" hidden></canvas><button id="torch" data-on="0" aria-label="الفلاش"><svg viewBox="0 0 44 44" width="32" height="32" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="2"/><path d="M24 9L14 25h7l-1 10 10-16h-7z" fill="#fff"/><path class="off" d="M11 11l22 22" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+<p class="msg" id="msg" role="status"></p>
+<div id="start">
+<input type="file" id="cam" accept="image/*" capture="environment" tabindex="-1">
+<div class="bar"><button id="snap" aria-label="التقاط صورة"></button><label class="gal" title="المعرض"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><input type="file" id="gal" accept="image/*" aria-label="المعرض"></label></div>
+<div class="row"><button id="live" class="pri" hidden>📷 شغّل الكاميرا</button></div>
+</div>
+<div id="res" hidden><div id="out"></div><div class="row"><button id="copy" class="pri">نسخ</button><a class="btn" id="open" target="_blank" rel="noopener">فتح الرابط</a></div></div>
+<div id="edit" hidden><div class="row"><button id="ok" class="pri">✓ اعتمد الصفحة</button><button id="rot">تدوير</button><button id="cancel">إلغاء</button></div></div>
+<div id="doc" hidden><div id="pages"></div><div class="row"><button id="pdf" class="pri">حفظ PDF</button><button id="clear">مسح الكل</button></div></div>
+</main>
+<script src="lib/zxing.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>
